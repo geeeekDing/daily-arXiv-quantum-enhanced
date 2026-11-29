@@ -1,0 +1,1575 @@
+{
+  "range": [
+    "2026-11-16",
+    "2026-11-29"
+  ],
+  "dates": {
+    "2026-11-16": 65,
+    "2026-11-17": 116,
+    "2026-11-20": 78,
+    "2026-11-23": 51,
+    "2026-11-24": 110,
+    "2026-11-25": 64,
+    "2026-11-26": 84
+  },
+  "unverified": 173,
+  "unique_papers": 741,
+  "evidence": {
+    "2611.33129": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.33128": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.33112": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.33063": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.33055": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.33027": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32995": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32942": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32923": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32902": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32895": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32805": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32769": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32759": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32757": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32738": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32689": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32673": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32578": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32560": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32530": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32514": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32511": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32498": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32497": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32459": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32451": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32395": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32388": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32358": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32261": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32259": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32239": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32237": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32236": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32190": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32189": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32126": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32065": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32036": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32004": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.32000": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31953": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31941": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31867": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31847": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31832": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31779": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31772": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31763": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31635": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31607": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31585": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31534": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31514": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31477": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31444": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31402": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31380": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31375": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31370": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31365": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31308": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31304": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31248": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31247": {
+      "date": "2026-11-25",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31236": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31230": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31224": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31207": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31186": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31179": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31158": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31116": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31114": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.31000": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30972": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30969": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30947": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30931": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30902": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30876": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30811": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30789": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30747": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30746": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30744": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30738": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30680": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30676": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30656": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30654": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30645": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30575": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30508": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30485": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30441": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30426": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30303": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30260": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30220": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30192": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30187": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30175": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30150": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30105": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30097": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30068": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30038": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30028": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.30014": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29997": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29983": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29965": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29926": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29845": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29793": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29787": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29768": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29755": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29730": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29689": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29650": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29648": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29634": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29633": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29631": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29626": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29605": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29583": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29571": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29556": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29529": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29516": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29488": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29464": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29463": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29451": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29430": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29427": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29384": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29359": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29314": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29258": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29134": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29130": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29046": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.29019": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28984": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28962": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28945": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28944": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28906": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28904": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28847": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28837": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28801": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28749": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28738": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28700": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28677": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28674": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28506": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28498": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28493": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28478": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28427": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28388": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28373": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28361": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28353": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28325": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28316": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28261": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28219": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.28215": {
+      "date": "2026-11-24",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27975": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27942": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27927": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27914": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27896": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27871": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27851": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27815": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27787": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27779": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27769": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27724": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27703": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27702": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27660": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27650": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27640": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27637": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27634": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27626": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27587": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27548": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27535": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27523": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27507": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27486": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27458": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27413": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27408": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27402": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27359": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27300": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27295": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27267": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27251": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27200": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27140": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27034": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.27019": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26960": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26925": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26889": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26884": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26816": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26762": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26755": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26740": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26737": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26720": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26705": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26695": {
+      "date": "2026-11-23",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26626": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26606": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26605": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26587": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26582": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26577": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26574": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26542": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26537": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26523": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26506": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26497": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26447": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26436": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26430": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26395": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26382": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26373": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26371": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26368": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26340": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26329": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26315": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26300": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26251": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26241": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26231": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26219": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26215": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26214": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26210": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26198": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26173": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26147": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26139": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26126": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26066": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26006": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.26005": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25964": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25887": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25880": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25858": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25825": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25775": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25752": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25740": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25723": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25579": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25572": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25519": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25504": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25496": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25431": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25397": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25383": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25341": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25323": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25299": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25286": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25216": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25207": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25188": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25147": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25131": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25124": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25117": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25107": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25106": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25095": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25074": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25064": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25053": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25048": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25038": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25030": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25025": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.25019": {
+      "date": "2026-11-20",
+      "source": "https://arxiv.org/list/quant-ph/pastweek?show=2000"
+    },
+    "2611.33270": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33284": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33299": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33312": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33317": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33328": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33337": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33340": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33360": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33389": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33413": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33421": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33438": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33454": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33461": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33472": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33481": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33509": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33559": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33590": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33642": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33665": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33699": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33704": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33729": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33730": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33776": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33806": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33852": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33853": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33854": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33864": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33888": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33936": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33942": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33955": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.33987": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34004": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34029": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34040": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34060": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34066": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34135": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34168": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34170": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34195": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34217": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34235": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34266": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34291": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34313": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34321": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34343": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34401": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34429": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34433": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34448": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34468": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34474": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34481": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34486": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34520": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34554": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34634": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34668": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34682": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34683": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34701": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34740": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34742": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34755": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34768": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34788": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34792": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34865": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34871": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34872": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34874": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34883": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34889": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34891": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34909": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34916": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    },
+    "2611.34921": {
+      "date": "2026-11-26",
+      "source": "https://arxiv.org/list/quant-ph/new?show=2000"
+    }
+  }
+}
