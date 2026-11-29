@@ -42,7 +42,7 @@ const Papers = (() => {
   }
 
   function normalize(record, date) {
-    const id = text(record.id);
+    const id = text(record.id).split('/abs/').at(-1).replace(/v\d+$/i, '');
     const ai = record.AI || {};
     const translation = text(ai.abstract_zh);
     const applicationTags = strings(ai.application_tags);
@@ -139,20 +139,32 @@ const Papers = (() => {
 
   async function readDate(catalog, date) {
     const { Chinese, English, original } = catalog.files.get(date) || {};
-    let empty = false;
-    let lastError;
-    for (const name of [Chinese, English, original]) {
-      if (!name) continue;
-      try {
-        const papers = await readFile(`${catalog.base}/data/${name}`, date);
-        if (papers.length) return papers;
-        empty = true;
-      } catch (error) {
-        lastError = error;
+    const names = [...new Set([original, English, Chinese].filter(Boolean))];
+    const results = await Promise.allSettled(names.map(name => readFile(`${catalog.base}/data/${name}`, date)));
+    const merged = new Map();
+    let loaded = false;
+    for (const result of results) {
+      if (result.status !== 'fulfilled') continue;
+      loaded = true;
+      for (const paper of result.value) {
+        const key = paper.id || paper.title;
+        const previous = merged.get(key);
+        if (!previous) {
+          merged.set(key, paper);
+          continue;
+        }
+        const combined = { ...previous, ...paper };
+        for (const field of ['title', 'abstract', 'translation', 'conclusion', 'legacySummary', 'pdf', 'arxiv', 'code']) {
+          combined[field] = paper[field] || previous[field];
+        }
+        for (const field of ['authors', 'categories', 'innovations', 'tags']) {
+          combined[field] = paper[field].length ? paper[field] : previous[field];
+        }
+        merged.set(key, combined);
       }
     }
-    if (empty) return [];
-    throw lastError || new Error('Date unavailable');
+    if (loaded) return [...merged.values()];
+    throw results.find(result => result.status === 'rejected')?.reason || new Error('Date unavailable');
   }
 
   async function readRange(catalog, start, end) {
