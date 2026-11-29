@@ -2,9 +2,8 @@ name: arXiv-daily-ai-enhanced
 
 on:
   schedule:
-    # Beijing time: 12:00 to 17:30 every half hour, then a final 18:00 check.
-    - cron: "0,30 4-9 * * 1-5"
-    - cron: "0 10 * * 1-5"
+    # Beijing weekdays: every half hour from 18:00 until midnight (last slot 23:30).
+    - cron: "0,30 10-15 * * 1-5"
   workflow_dispatch:
 
 permissions:
@@ -29,8 +28,8 @@ jobs:
         run: |
           set -euo pipefail
           read -r today weekday hhmm < <(TZ=Asia/Shanghai date '+%F %u %H%M')
-          if (( weekday > 5 || 10#$hhmm < 1200 || 10#$hhmm > 1800 )); then
-            echo "::notice::本次定时运行已超出北京时间工作日 12:00–18:00 的检查时段。"
+          if (( weekday > 5 || 10#$hhmm < 1800 )); then
+            echo "::notice::本次定时运行已超出北京时间工作日 18:00–24:00 的检查时段。"
             echo "skip=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
