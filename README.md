@@ -9,7 +9,7 @@
 
 ## 量子论文日报
 
-每天采集 arXiv 量子物理分类（`quant-ph`）的新论文。中文详情包含完整的摘要译文、研究结论、创新点和研究主题标签。结论和创新点优先参考 arXiv HTML 正文中的结论节选，无法提取时依据原始摘要。页面会标明资料来源。
+数据来自 [arXiv 量子物理分类的新论文公告](https://arxiv.org/list/quant-ph/new)。按公告页日期归档，默认收录 `New submissions` 中的 `quant-ph` 主分类论文。中文详情包含完整的摘要译文、研究结论、创新点和研究主题标签。结论和创新点优先参考 arXiv HTML 正文中的结论节选，无法提取时依据原始摘要。页面会标明资料来源。
 
 首页可按日期、arXiv 分类和研究主题筛选，也可搜索标题、作者或摘要。点开论文可查看完整译文、原文摘要以及 PDF。主题统计按同一套标签计算篇数和每日趋势，同时显示打标覆盖率。历史数据可以继续浏览，未打标的论文计入覆盖率分母。
 
@@ -17,7 +17,7 @@
 
 1. 在 GitHub 仓库的 **Settings → Secrets and variables → Actions** 中设置 `OPENAI_API_KEY`。如使用兼容服务，在 Secrets 中设置 `OPENAI_BASE_URL`，并在 Variables 中用 `MODEL_NAME` 填写服务商的模型 ID。模型不支持工具调用时，脚本会尝试用 JSON 输出。未指定模型时，OpenAI 地址使用 `gpt-4o-mini`，其他地址使用 `deepseek-chat`。
 2. 如需采集多个分类，设置变量 `CATEGORIES`，例如 `quant-ph, cond-mat.mes-hall`。可选变量 `NAME` 和 `EMAIL` 用于 Git 提交，可选 Secret `ACCESS_PASSWORD` 用于网页端口令验证。
-3. 在 Actions 中手动运行 **arXiv-daily-ai-enhanced** 生成首批数据。此工作流也配置了每日 17:30 UTC 的定时触发，并将日报与完整日期索引发布到 `data` 分支。同一天重跑会按 arXiv ID 合并已有论文与新抓取的论文。
+3. 在 Actions 中手动运行 **arXiv-daily-ai-enhanced** 生成首批数据。自动检查安排在北京时间周一至周五 18:00–24:00，每半小时一次（最后一次为 23:30）。当天日报归档后，后续时段跳过抓取；还未出现当天的公告时，等待下一次检查。手动运行可随时获取当前公告。
 4. 在 **Settings → Pages** 中选择从 `main` 分支的根目录部署。部署后，网页从 `data` 分支读取论文数据。
 
 本地需要 Python 3.12+ 和 uv。在项目根目录执行 `uv sync --locked`，激活 `.venv` 后运行 `bash run.sh`。运行成功后可在项目根目录执行 `python -m http.server 8000` 预览。
@@ -36,15 +36,20 @@ ls data/*.jsonl | sed 's|data/||' > assets/file-list.txt
 
 在 **Actions → Restore or update paper archive → Run workflow** 选择任务：
 
-- `reindex` 从 `data` 分支现有文件重建日期索引，无需模型 API。日历也会收录只有原始 JSONL 的日期。首页优先显示完整中文译文；没有译文时显示英文原文并标记「待翻译」。
+- `reindex` 从 `data` 分支现有文件重建日期索引，无需模型 API。论文 ID 集合完全相同的日期只保留一个，优先显示有公告日期记录的归档，其次比较完整译文数量，最后选较早的日期。原始文件仍在 `data` 分支。日历也会收录只有原始 JSONL 的日期。首页优先显示完整中文译文，缺译时显示英文原文并标记「待翻译」。
+- `recover` 从 arXiv 官方 API 补抓缺失的英文摘要，不调用模型。日期按首次提交时间 UTC 查询并存档，单次最多 31 天；仅保留主分类匹配的论文，按 arXiv ID 对整个存档去重。它不重建历史公告日期，API 返回的是当前元数据和摘要，也不下载正文。恢复的记录带有 `archive_date_basis: first_submission_utc`，不会伪造 `announcement_date`。首次提交可能早于公告，补停更数据时应把开始日期向前多选几天。已下架或 API 不再返回的记录无法保证恢复。周末也可能有首次提交记录，这不代表周末有新公告。
 - `backfill` 按 `from` 和 `to` 指定的日期补译、生成解析并标注应用领域。已有译文会保留，只补缺失的应用分类；重复运行会跳过已完成的论文。建议先跑一天，确认效果后再按周或按月分批执行。失败时可在 Actions 的 Annotations 查看中文处理或导出错误。
+
+如果停更期间没有英文 JSONL，先运行 `recover`。新版补抓仅将记录存入 `data/unverified/`，不会把首次提交日期显示成日报日期。随后运行 `redate`，最后再运行 `backfill`。
+
+- `redate` 按官方公告标题中的日期重排现有论文，不调用模型。自动读取 `new` 和 `pastweek` 中完整的日期分组，仅处理主分类匹配的论文；当前 `new` 快照优先。已有 `announcement_date` 字段也可作为原抓取日期依据。按 ID 去重，复用已有中文译文和标签，并重新生成 Markdown。原始文件、官方页面快照和重排报告保存在 `data/date-backups/`。
+- 例如修复本次停更期间的错位日期：选择 `redate`，`from=2026-11-16`、`to=2026-11-27`。没有官方日期依据的论文会移入 `data/unverified/`，不再作为日报显示；不会删掉论文，也不会猜测周末论文属于哪一期。
+- 官方滚动列表只能覆盖最近若干期，月度列表不提供逐日公告日期。更早的错位记录若没有原始日期字段，不能承诺自动恢复；可保存当时的官方公告 HTML，在本地执行 `uv run python scripts/redate_archive.py --archive /path/to/archive --from-date 2026-11-16 --to-date 2026-11-27 --listing quant-ph=/path/to/saved-listing.html`。可重复传入 `--listing` 处理多份旧公告。只解析文档内容，不据提交时间推算日期。
 
 如果历史文件只在电脑上，可以先在本地预览。把已有的 `YYYY-MM-DD.jsonl` 和 `YYYY-MM-DD_AI_enhanced_Chinese.jsonl` 放在项目的 `data/` 目录；有哪种就放哪种，无需模型或 Python 依赖：
 
 ```bash
-for file in data/*.jsonl; do
-  [ ! -f "$file" ] || basename "$file"
-done | LC_ALL=C sort > assets/file-list.txt
+python3 daily_arxiv/daily_arxiv/check_stats.py reindex .
 python3 -m http.server 8000
 ```
 

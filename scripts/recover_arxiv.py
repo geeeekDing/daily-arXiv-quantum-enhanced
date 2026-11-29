@@ -25,7 +25,8 @@ def recover(archive, start, end, categories, client):
     directory.mkdir(parents=True, exist_ok=True)
     known = {
         identifier(row["id"])
-        for path in directory.glob("*.jsonl")
+        for parent in (directory, directory / "unverified")
+        for path in parent.glob("*.jsonl")
         for row in read_rows(path)
     }
     failures = 0
@@ -55,7 +56,9 @@ def recover(archive, start, end, categories, client):
                     "source": "arxiv_api_history",
                 }
             if pending:
-                target = directory / f"{day}.jsonl"
+                # First-submission dates must never appear as announcement issues.
+                target = directory / "unverified" / f"{day}.jsonl"
+                target.parent.mkdir(parents=True, exist_ok=True)
                 rows = read_rows(target) if target.exists() else []
                 temporary = target.with_suffix(".jsonl.tmp")
                 temporary.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n"
