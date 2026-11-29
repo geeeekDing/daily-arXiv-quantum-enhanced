@@ -4,11 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "reindex 修复索引；recover 补抓缺失英文（首次提交日期 UTC）；backfill 补译"
+        description: "redate 按官方公告日期重排；recover 补抓至待核对目录；backfill 补译；reindex 修复索引"
         type: choice
         options:
           - reindex
           - recover
+          - redate
           - backfill
         default: reindex
       from:
@@ -43,7 +44,7 @@ jobs:
           printf 'ARCHIVE=%s\n' "$archive" >> "$GITHUB_ENV"
 
       - name: Install uv
-        if: inputs.mode == 'backfill' || inputs.mode == 'recover'
+        if: inputs.mode == 'backfill' || inputs.mode == 'recover' || inputs.mode == 'redate'
         uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
 
       - name: Recover missing English abstracts from arXiv API
@@ -55,6 +56,17 @@ jobs:
         run: |
           uv sync --locked
           uv run --locked python scripts/recover_arxiv.py --archive "$ARCHIVE" \
+            --from-date "$FROM_DATE" --to-date "$TO_DATE"
+
+      - name: Refile papers by official announcement dates
+        if: inputs.mode == 'redate'
+        env:
+          FROM_DATE: ${{ inputs.from }}
+          TO_DATE: ${{ inputs.to }}
+          CATEGORIES: ${{ vars.CATEGORIES || 'quant-ph' }}
+        run: |
+          uv sync --locked
+          uv run --locked python scripts/redate_archive.py --archive "$ARCHIVE" \
             --from-date "$FROM_DATE" --to-date "$TO_DATE"
 
       - name: Backfill Chinese abstracts and application tags
