@@ -4,10 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "任务类型：只修复日期索引，或补译和标注历史论文"
+        description: "reindex 修复索引；recover 补抓缺失英文（首次提交日期 UTC）；backfill 补译"
         type: choice
         options:
           - reindex
+          - recover
           - backfill
         default: reindex
       from:
@@ -42,8 +43,19 @@ jobs:
           printf 'ARCHIVE=%s\n' "$archive" >> "$GITHUB_ENV"
 
       - name: Install uv
-        if: inputs.mode == 'backfill'
+        if: inputs.mode == 'backfill' || inputs.mode == 'recover'
         uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+
+      - name: Recover missing English abstracts from arXiv API
+        if: inputs.mode == 'recover'
+        env:
+          FROM_DATE: ${{ inputs.from }}
+          TO_DATE: ${{ inputs.to }}
+          CATEGORIES: ${{ vars.CATEGORIES || 'quant-ph' }}
+        run: |
+          uv sync --locked
+          uv run --locked python scripts/recover_arxiv.py --archive "$ARCHIVE" \
+            --from-date "$FROM_DATE" --to-date "$TO_DATE"
 
       - name: Backfill Chinese abstracts and application tags
         if: inputs.mode == 'backfill'
@@ -110,11 +122,8 @@ jobs:
       - name: Publish complete date index and updated papers
         if: ${{ !cancelled() && steps.checkout_data.outcome == 'success' }}
         run: |
+          python3 daily_arxiv/daily_arxiv/check_stats.py reindex "$ARCHIVE"
           cd "$ARCHIVE"
-          mkdir -p assets
-          for file in data/*.jsonl; do
-            if [ -f "$file" ]; then printf '%s\n' "${file##*/}"; fi
-          done | LC_ALL=C sort > assets/file-list.txt
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git config user.name 'github-actions[bot]'
           git add assets/file-list.txt data/
