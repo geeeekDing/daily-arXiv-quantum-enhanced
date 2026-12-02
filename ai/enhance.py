@@ -19,6 +19,7 @@ from tqdm import tqdm
 from evidence import fetch_conclusion
 from runtime import build_chat_openai_kwargs
 from structure import ApplicationTags, Structure
+from json_output import parse_output
 
 
 HERE = Path(__file__).resolve().parent
@@ -48,7 +49,11 @@ def model_error(error: Exception) -> str:
         return "模型请求超时，请检查服务状态"
     if isinstance(error, APIConnectionError):
         return "无法连接模型服务，请检查 OPENAI_BASE_URL 和网络"
-    if isinstance(error, (OutputParserException, ValidationError)):
+    if isinstance(error, ValidationError):
+        fields = ', '.join('.'.join(map(str, item['loc'])) + ':' + item['type']
+                           for item in error.errors(include_input=False)[:5])
+        return f"模型输出字段校验失败（{fields}），将自动重试"
+    if isinstance(error, OutputParserException):
         return "模型返回的内容未通过字段校验，请检查模型能否生成有效的 JSON"
     return f"AI 数据处理异常（{type(error).__name__}）"
 
@@ -78,13 +83,12 @@ def compatible_chain(prompt, model, schema):
         response = (json_mode if mode == "json" else model).invoke([
             SystemMessage(content=system.content + instruction), *rest,
         ])
-        content = response.content
-        if not isinstance(content, str):
-            raise OutputParserException("Expected a JSON string")
-        content = content.strip()
-        if content.startswith("```") and content.endswith("```") and "\n" in content:
-            content = content.split("\n", 1)[1][:-3].strip()
-        return schema.model_validate_json(content)
+        try:
+            return parse_output(schema, response.content)
+        except ValidationError:
+            raise
+        except (ValueError, TypeError) as error:
+            raise OutputParserException('Invalid JSON output envelope') from error
 
     def invoke(messages):
         nonlocal selected
@@ -106,7 +110,24 @@ def compatible_chain(prompt, model, schema):
                             if mode != "tools":
                                 print(f"{schema.__name__}：已切换到不使用工具调用的 JSON 输出。", flush=True)
                             return result
-        return call(selected, messages)
+        try:
+            return call(selected, messages)
+        except (OutputParserException, ValidationError):
+            # Format errors are per-response, not proof the provider permanently
+            # lost support. Retry this paper without changing other workers.
+            alternatives = [mode for mode in ('json', 'text', 'tools') if mode != selected][:2]
+            for index, mode in enumerate(alternatives):
+                try:
+                    return call(mode, messages)
+                except (OutputParserException, ValidationError):
+                    if index == len(alternatives) - 1:
+                        raise
+                except APIStatusError as error:
+                    if error.status_code not in (400, 422) or error.code in (
+                            'invalid_model', 'model_not_found', 'context_length_exceeded'):
+                        raise
+                    if index == len(alternatives) - 1:
+                        raise
 
     return prompt | RunnableLambda(lambda value: invoke(value.to_messages()))
 
