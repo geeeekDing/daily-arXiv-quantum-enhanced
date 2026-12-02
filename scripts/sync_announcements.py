@@ -7,10 +7,10 @@ import time
 from datetime import date
 from urllib.request import Request, urlopen
 
-import arxiv
 from redate_archive import NAME, dump, key, parse_listing, rows
 from pathlib import Path
 from arxiv_metadata import listing_metadata, abstract_metadata
+from arxiv_rss import parse_rss
 
 
 def main():
@@ -29,16 +29,30 @@ def main():
         category = category.strip()
         if not re.fullmatch(r'[A-Za-z0-9.-]+', category):
             parser.error('Invalid category')
-        for kind in ('pastweek', 'new'):
+        rss_day = None
+        rss_records = {}
+        rss_url = f'https://rss.arxiv.org/rss/{category}'
+        try:
+            with urlopen(Request(rss_url, headers={'User-Agent': 'arXiv-daily-issue-sync/1.0'}), timeout=90) as response:
+                rss_day, rss_records = parse_rss(response.read(), category)
+            inline.update(rss_records)
+            evidence.update({identifier: (rss_day, rss_url) for identifier in rss_records})
+            print(f'{category}/RSS: {rss_day}, {len(rss_records)} new submissions.', flush=True)
+        except Exception as error:
+            print(f'::warning::RSS unavailable or invalid ({type(error).__name__}); trying official HTML.', flush=True)
+        for kind in (('pastweek',) if rss_day else ('pastweek', 'new')):
             url = f'https://arxiv.org/list/{category}/{kind}?show=2000'
             try:
                 with urlopen(Request(url, headers={'User-Agent': 'arXiv-daily-issue-sync/1.0'}), timeout=60) as response:
                     content = response.read()
                     mapping, current = parse_listing(content, category)
+                    if rss_day:
+                        mapping = {identifier: day for identifier, day in mapping.items()
+                                   if day != rss_day and identifier not in rss_records}
                     inline.update(listing_metadata(content, mapping))
             except Exception as error:
-                print(f'::error::读取或解析官方公告失败：{url}；{type(error).__name__}；HTTP {getattr(error, "code", "unknown")}', flush=True)
-                raise
+                print(f'::warning::读取或解析官方公告失败：{url}；{type(error).__name__}；HTTP {getattr(error, "code", "unknown")}', flush=True)
+                continue
             print(f'{category}/{kind}: verified announcement counts: ' + json.dumps(
                 {day: sum(value == day for value in mapping.values()) for day in sorted(set(mapping.values()))}), flush=True)
             if current:
@@ -59,24 +73,9 @@ def main():
                     if row.get('summary'):
                         known.setdefault(key(row), row)
     known.update(inline)
-    missing = sorted(set(evidence) - set(known))
-    client = arxiv.Client(page_size=100, delay_seconds=3.1, num_retries=3)
-    for offset in range(0, len(missing), 100):
-        try:
-            results = list(client.results(arxiv.Search(id_list=missing[offset:offset + 100])))
-        except Exception as error:
-            print(f'::warning::API metadata batch failed ({type(error).__name__}); trying official abstract pages.', flush=True)
-            results = []
-        for result in results:
-            identifier = key({'id': result.entry_id})
-            if not result.summary.strip():
-                raise ValueError(f'Missing abstract: {identifier}')
-            known[identifier] = {
-                'id': identifier, 'title': result.title, 'summary': result.summary,
-                'authors': [author.name for author in result.authors], 'categories': result.categories,
-                'comment': result.comment, 'abs': f'https://arxiv.org/abs/{identifier}',
-                'pdf': f'https://arxiv.org/pdf/{identifier}',
-            }
+    # Listing HTML already contains current abstracts. Recover older missing
+    # metadata from public abstract pages; do not depend on export.arxiv.org.
+    print(f'Abstracts available: {len(set(evidence) & set(known))}/{len(evidence)}; source=RSS/official HTML.', flush=True)
     for identifier in sorted(set(evidence) - set(known)):
         time.sleep(3.1)
         try:
@@ -84,7 +83,12 @@ def main():
             with urlopen(request, timeout=45) as response:
                 known[identifier] = abstract_metadata(response.read(), identifier)
         except Exception as error:
-            print(f'::warning::{identifier}: abstract fetch failed ({type(error).__name__}); will retry.', flush=True)
+            status = getattr(error, 'code', None)
+            print(f'::warning::{identifier}: abstract fetch failed ({type(error).__name__}, HTTP {status}); will retry.', flush=True)
+            if status == 403:
+                # Respect an access denial rather than issuing requests for
+                # every remaining paper on the same host in this run.
+                break
     unresolved = set(evidence) - set(known)
     groups = {}
     for identifier, (day, source) in evidence.items():
