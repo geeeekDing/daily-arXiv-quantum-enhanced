@@ -10,6 +10,7 @@ from urllib.request import Request, urlopen
 import arxiv
 from redate_archive import NAME, dump, key, parse_listing, rows
 from pathlib import Path
+from arxiv_metadata import listing_metadata, abstract_metadata
 
 
 def main():
@@ -23,14 +24,23 @@ def main():
     if start > end:
         parser.error('Invalid date range')
     evidence = {}
+    inline = {}
     for category in os.environ.get('CATEGORIES', 'quant-ph').split(','):
         category = category.strip()
         if not re.fullmatch(r'[A-Za-z0-9.-]+', category):
             parser.error('Invalid category')
         for kind in ('pastweek', 'new'):
             url = f'https://arxiv.org/list/{category}/{kind}?show=2000'
-            with urlopen(Request(url, headers={'User-Agent': 'arXiv-daily-issue-sync/1.0'}), timeout=60) as response:
-                mapping, current = parse_listing(response.read(), category)
+            try:
+                with urlopen(Request(url, headers={'User-Agent': 'arXiv-daily-issue-sync/1.0'}), timeout=60) as response:
+                    content = response.read()
+                    mapping, current = parse_listing(content, category)
+                    inline.update(listing_metadata(content, mapping))
+            except Exception as error:
+                print(f'::error::读取或解析官方公告失败：{url}；{type(error).__name__}；HTTP {getattr(error, "code", "unknown")}', flush=True)
+                raise
+            print(f'{category}/{kind}: verified announcement counts: ' + json.dumps(
+                {day: sum(value == day for value in mapping.values()) for day in sorted(set(mapping.values()))}), flush=True)
             if current:
                 evidence = {identifier: item for identifier, item in evidence.items()
                             if item != (current, f'https://arxiv.org/list/{category}/pastweek?show=2000')}
@@ -48,10 +58,16 @@ def main():
                 for row in rows(path):
                     if row.get('summary'):
                         known.setdefault(key(row), row)
+    known.update(inline)
     missing = sorted(set(evidence) - set(known))
     client = arxiv.Client(page_size=100, delay_seconds=3.1, num_retries=3)
     for offset in range(0, len(missing), 100):
-        for result in client.results(arxiv.Search(id_list=missing[offset:offset + 100])):
+        try:
+            results = list(client.results(arxiv.Search(id_list=missing[offset:offset + 100])))
+        except Exception as error:
+            print(f'::warning::API metadata batch failed ({type(error).__name__}); trying official abstract pages.', flush=True)
+            results = []
+        for result in results:
             identifier = key({'id': result.entry_id})
             if not result.summary.strip():
                 raise ValueError(f'Missing abstract: {identifier}')
@@ -61,15 +77,27 @@ def main():
                 'comment': result.comment, 'abs': f'https://arxiv.org/abs/{identifier}',
                 'pdf': f'https://arxiv.org/pdf/{identifier}',
             }
+    for identifier in sorted(set(evidence) - set(known)):
+        time.sleep(3.1)
+        try:
+            request = Request(f'https://arxiv.org/abs/{identifier}', headers={'User-Agent': 'arXiv-daily-issue-sync/1.0'})
+            with urlopen(request, timeout=45) as response:
+                known[identifier] = abstract_metadata(response.read(), identifier)
+        except Exception as error:
+            print(f'::warning::{identifier}: abstract fetch failed ({type(error).__name__}); will retry.', flush=True)
     unresolved = set(evidence) - set(known)
-    if unresolved:
-        raise ValueError(f'Incomplete API metadata; no files changed: {sorted(unresolved)}')
     groups = {}
     for identifier, (day, source) in evidence.items():
+        if identifier not in known:
+            continue
         row = {k: v for k, v in known[identifier].items() if k != 'AI'}
         row.update(id=identifier, announcement_date=day, announcement_source=source,
                    archive_date_basis='announcement')
         groups.setdefault(day, []).append(row)
+    incomplete_days = {evidence[identifier][0] for identifier in unresolved}
+    for day in incomplete_days:
+        groups.pop(day, None)
+        print(f'::error::{day}: incomplete metadata; other complete issues will still be saved.', flush=True)
     for day, batch in sorted(groups.items()):
         target = directory / f'{day}.jsonl'
         if target.exists() and rows(target) == batch:
@@ -84,6 +112,8 @@ def main():
         print(f'{day}: {len(batch)} official new submissions restored; translations preserved.', flush=True)
     if args.manifest:
         args.manifest.write_text(json.dumps({day: len(batch) for day, batch in groups.items()}), encoding='utf-8')
+    if unresolved:
+        raise SystemExit(1)
 
 
 if __name__ == '__main__':
