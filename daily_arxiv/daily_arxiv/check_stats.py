@@ -80,11 +80,14 @@ def prepare(args):
 
     history = set()
     existing = {}
+    translated = set()
     for archived_day, path in archived_files(args.archive / "data"):
         for record in read_rows(path):
             identifier = paper_id(record)
             if archived_day == day:
                 existing.setdefault(identifier, record)
+                if ((record.get('AI') or {}).get('abstract_zh') or '').strip():
+                    translated.add(identifier)
             else:
                 history.add(identifier)
 
@@ -94,7 +97,9 @@ def prepare(args):
         if identifier not in existing and identifier not in history:
             new_papers.setdefault(identifier, record)
     print(f"arXiv {day}: {len(candidates)} listed, {len(new_papers)} new to the archive.", file=sys.stderr)
-    if not new_papers and not (args.resume_existing and candidates and existing):
+    needs_translation = any(paper_id(row) not in translated for row in candidates
+                            if paper_id(row) in existing)
+    if not new_papers and not (args.resume_existing and needs_translation):
         return 1
 
     args.output.mkdir(parents=True, exist_ok=True)

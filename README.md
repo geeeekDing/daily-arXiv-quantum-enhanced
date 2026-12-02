@@ -17,7 +17,7 @@
 
 1. 在 GitHub 仓库的 **Settings → Secrets and variables → Actions** 中设置 `OPENAI_API_KEY`。如使用兼容服务，在 Secrets 中设置 `OPENAI_BASE_URL`，并在 Variables 中用 `MODEL_NAME` 填写服务商的模型 ID。模型不支持工具调用时，脚本会尝试用 JSON 输出。未指定模型时，OpenAI 地址使用 `gpt-4o-mini`，其他地址使用 `deepseek-chat`。
 2. 如需采集多个分类，设置变量 `CATEGORIES`，例如 `quant-ph, cond-mat.mes-hall`。可选变量 `NAME` 和 `EMAIL` 用于 Git 提交，可选 Secret `ACCESS_PASSWORD` 用于网页端口令验证。
-3. 在 Actions 中手动运行 **arXiv-daily-ai-enhanced** 生成首批数据。自动检查安排在北京时间周一至周五 18:00–24:00，每半小时一次（最后一次为 23:30）。当天日报归档后，后续时段跳过抓取；还未出现当天的公告时，等待下一次检查。手动运行可随时获取当前公告。
+3. 将完整更新包上传到 main 后，Actions 全天每半小时自动检查一次（每小时第 7、37 分钟，包含周末）。按官方公告日期同步最近若干期，自动补抓漏期、续译缺失内容并归档。完整论文不重复调用模型。GitHub 可能延迟触发，延迟任务仍会执行。
 4. 在 **Settings → Pages** 中选择从 `main` 分支的根目录部署。部署后，网页从 `data` 分支读取论文数据。
 
 本地需要 Python 3.12+ 和 uv。在项目根目录执行 `uv sync --locked`，激活 `.venv` 后运行 `bash run.sh`。运行成功后可在项目根目录执行 `python -m http.server 8000` 预览。
@@ -134,3 +134,13 @@ We sincerely thank the following individuals and organizations for their promoti
 
 # Buy me a coffee
 [here](./buy-me-a-coffee/README.md)
+
+### 定时任务延迟与近期漏期恢复
+
+计划仍为北京时间工作日 18:00–24:00；GitHub 延迟启动的任务允许在计划窗口外执行，包括跨天，不再因此跳过抓取。完整归档按论文译文检查；未完成的译文可继续处理。GitHub 定时触发不是准点保证。
+
+历史工作流新增 `sync_announcements`：按 `from`/`to` 读取官方 `pastweek` 和 `new` 的日期清单，按 ID 获取缺失摘要，恢复完整英文日报并保留既有中文文件。随后对相同日期运行 `backfill`。例如恢复 2026-11-30 至 2026-12-01。仅覆盖滚动清单仍可核对的公告，不推算提交日期。
+
+### 全天自动维护
+
+新 run.yml 直接调用 scripts/auto_update.py，自动同步官方滚动公告、补抓缺失摘要、恢复未完成的翻译并发布到 data 分支，不需要每日手动切换任务。翻译失败时保留可用原文和译文，运行显示失败，后续任务自动重试。无数据变化不提交；完整译文和应用标签不重复生成。完成情况保存在 data 分支的 assets/update-status.json。全天轮询包含周末，但不凭空生成周末公告。官方滚动页已消失且从未保存的旧公告仍需要原始日期文档，不能保证任意长停机后全部自动恢复。
