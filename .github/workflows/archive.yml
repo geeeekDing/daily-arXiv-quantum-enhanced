@@ -10,6 +10,7 @@ on:
           - reindex
           - recover
           - redate
+          - sync_announcements
           - backfill
         default: reindex
       from:
@@ -44,7 +45,7 @@ jobs:
           printf 'ARCHIVE=%s\n' "$archive" >> "$GITHUB_ENV"
 
       - name: Install uv
-        if: inputs.mode == 'backfill' || inputs.mode == 'recover' || inputs.mode == 'redate'
+        if: inputs.mode != 'reindex'
         uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
 
       - name: Recover missing English abstracts from arXiv API
@@ -67,6 +68,17 @@ jobs:
         run: |
           uv sync --locked
           uv run --locked python scripts/redate_archive.py --archive "$ARCHIVE" \
+            --from-date "$FROM_DATE" --to-date "$TO_DATE"
+
+      - name: Restore complete recent official announcements
+        if: inputs.mode == 'sync_announcements'
+        env:
+          FROM_DATE: ${{ inputs.from }}
+          TO_DATE: ${{ inputs.to }}
+          CATEGORIES: ${{ vars.CATEGORIES || 'quant-ph' }}
+        run: |
+          uv sync --locked
+          uv run --locked python scripts/sync_announcements.py --archive "$ARCHIVE" \
             --from-date "$FROM_DATE" --to-date "$TO_DATE"
 
       - name: Backfill Chinese abstracts and application tags
