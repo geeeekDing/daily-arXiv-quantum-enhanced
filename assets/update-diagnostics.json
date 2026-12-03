@@ -1,6 +1,10 @@
 {
   "sync_exit_code": 0,
   "issues": {
+    "2026-12-03": {
+      "papers": 63,
+      "pending": 0
+    },
     "2026-12-02": {
       "papers": 101,
       "pending": 0
