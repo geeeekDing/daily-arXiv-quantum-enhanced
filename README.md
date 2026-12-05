@@ -17,7 +17,7 @@
 
 1. 在 GitHub 仓库的 **Settings → Secrets and variables → Actions** 中设置 `OPENAI_API_KEY`。如使用兼容服务，在 Secrets 中设置 `OPENAI_BASE_URL`，并在 Variables 中用 `MODEL_NAME` 填写服务商的模型 ID。模型不支持工具调用时，脚本会尝试用 JSON 输出。未指定模型时，OpenAI 地址使用 `gpt-4o-mini`，其他地址使用 `deepseek-chat`。
 2. 如需采集多个分类，设置变量 `CATEGORIES`，例如 `quant-ph, cond-mat.mes-hall`。可选变量 `NAME` 和 `EMAIL` 用于 Git 提交，可选 Secret `ACCESS_PASSWORD` 用于网页端口令验证。
-3. 将完整更新包上传到 main 后，Actions 全天每半小时自动检查一次（每小时第 7、37 分钟，包含周末）。按官方公告日期同步最近若干期，自动补抓漏期、续译缺失内容并归档。完整论文不重复调用模型。GitHub 可能延迟触发，延迟任务仍会执行。
+3. 日常工作流恢复为分步模式：抓取最新一期 RSS（失败时读官方最新公告页）→ 翻译和标签 → Markdown → 完整性校验 → 发布 data。北京时间每天 15:00、18:00、21:00 触发，保留手动入口。历史补录在 archive.yml 单独运行。工作流不再调用 auto_update.py 或 sync_announcements.py；无需部署外部定时器。GitHub 的触发仍可能延迟。
 4. 在 **Settings → Pages** 中选择从 `main` 分支的根目录部署。部署后，网页从 `data` 分支读取论文数据。
 
 本地需要 Python 3.12+ 和 uv。在项目根目录执行 `uv sync --locked`，激活 `.venv` 后运行 `bash run.sh`。运行成功后可在项目根目录执行 `python -m http.server 8000` 预览。
@@ -144,3 +144,7 @@ We sincerely thank the following individuals and organizations for their promoti
 ### 全天自动维护
 
 新 run.yml 直接调用 scripts/auto_update.py，自动同步官方滚动公告、补抓缺失摘要、恢复未完成的翻译并发布到 data 分支，不需要每日手动切换任务。翻译失败时保留可用原文和译文，运行显示失败，后续任务自动重试。无数据变化不提交；完整译文和应用标签不重复生成。完成情况保存在 data 分支的 assets/update-status.json。全天轮询包含周末，但不凭空生成周末公告。官方滚动页已消失且从未保存的旧公告仍需要原始日期文档，不能保证任意长停机后全部自动恢复。
+
+### 最新：恢复原来的每日分步流程
+
+以本节为准：run.yml 只处理 RSS/官方 new 页面中的最新一期，不自动遍历历史。空订阅不建立空日报。完整日报跳过模型调用，未完成的当期译文继续处理。raw 和译文均存入 data 分支的 data/ 目录，日期来自官方公告。历史补抓、日期重排及旧论文翻译仍在 archive.yml 中手动按需执行。上文关于全天多期自动维护的说明属于旧版本。
