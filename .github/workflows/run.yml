@@ -2,8 +2,8 @@ name: arXiv-daily-ai-enhanced
 
 on:
   schedule:
-    # Beijing time: every day at 15:00, 18:00 and 21:00 (UTC+8).
-    - cron: "0 7,10,13 * * *"
+    # Beijing time: every day at 12:00, 13:00, 15:00, 18:00 and 21:00 (UTC+8).
+    - cron: "0 4,5,7,10,13 * * *"
   workflow_dispatch:
 
 permissions:
@@ -37,16 +37,42 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked
 
-      - name: Check announcements, fill gaps and resume translations
+      - name: Fetch latest official issue
+        id: latest
         env:
           CATEGORIES: ${{ vars.CATEGORIES || 'quant-ph' }}
+        run: uv run --locked python scripts/latest_issue.py fetch --archive "$ARCHIVE"
+
+      - name: Translate latest issue and fill tags
+        id: translate
+        if: steps.latest.outputs.needs_translation == 'true'
+        env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
           MODEL_NAME: ${{ vars.MODEL_NAME }}
-        run: uv run --locked python scripts/auto_update.py --archive "$ARCHIVE"
+          ISSUE_DATE: ${{ steps.latest.outputs.date }}
+        run: |
+          uv run --locked python ai/enhance.py --resume --max_workers 3 \
+            --data "$ARCHIVE/data/$ISSUE_DATE.jsonl"
+
+      - name: Generate latest issue Markdown
+        if: ${{ !cancelled() && steps.latest.outputs.has_papers == 'true' }}
+        env:
+          ISSUE_DATE: ${{ steps.latest.outputs.date }}
+        run: |
+          file="$ARCHIVE/data/${ISSUE_DATE}_AI_enhanced_Chinese.jsonl"
+          if [ -f "$file" ]; then
+            uv run --locked python to_md/convert.py --data "$file"
+          fi
+
+      - name: Verify latest issue completeness
+        if: ${{ !cancelled() && steps.latest.outputs.has_papers == 'true' }}
+        env:
+          ISSUE_DATE: ${{ steps.latest.outputs.date }}
+        run: uv run --locked python scripts/latest_issue.py verify --archive "$ARCHIVE" --date "$ISSUE_DATE"
 
       - name: Publish new data and saved translation progress
-        if: ${{ !cancelled() && steps.archive.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.latest.outcome == 'success' }}
         run: |
           set -euo pipefail
           python3 daily_arxiv/daily_arxiv/check_stats.py reindex "$ARCHIVE"
