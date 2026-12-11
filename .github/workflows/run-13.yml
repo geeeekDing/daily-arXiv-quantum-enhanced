@@ -1,0 +1,14 @@
+name: arXiv daily 13:00 Beijing
+
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    uses: ./.github/workflows/run.yml
+    secrets: inherit
