@@ -2,8 +2,8 @@ name: arXiv-daily-ai-enhanced
 
 on:
   schedule:
-    # Beijing time: every day at 12:00, 13:00, 15:00, 18:00 and 21:00 (UTC+8).
-    - cron: "0 4,5,7,10,13 * * *"
+    # Beijing time: every day at 13:00, 15:00 and 18:00 (UTC+8).
+    - cron: "0 5,7,10 * * *"
   workflow_dispatch:
 
 permissions:
